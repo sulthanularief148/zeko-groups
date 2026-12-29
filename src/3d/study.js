@@ -4,13 +4,13 @@ const wide = [
   { pos: [-20, -40, 20], tgt: [0, 0, 1.6], lens: 36, sx: 0.21 },
   { pos: [15, -18, 9.5], tgt: [4.6, 0.6, 4.4], lens: 31, sx: -0.2 },
   { pos: [-14, -17, 10], tgt: [-3.6, 0.6, 3.2], lens: 31, sx: 0.23 },
-  { pos: [5, -30, 30], tgt: [0, 0, 1], lens: 36 },
+  { pos: [4, -40, 34], tgt: [0, 0, 1], lens: 37, sx: 0.22 },
 ];
 const tall = [
   { pos: [-10, -56, 27], tgt: [0, 0, 1.6], lens: 32, sy: 0.19 },
   { pos: [14, -22, 11], tgt: [6.2, 0.6, 4.6], lens: 30, sy: 0.17 },
   { pos: [-13, -20, 12], tgt: [-5.6, 0.6, 3.4], lens: 30, sy: 0.17 },
-  { pos: [4, -44, 40], tgt: [0, 0, 1], lens: 30, sy: 0.1 },
+  { pos: [4, -44, 40], tgt: [0, 0, 1], lens: 30, sy: 0.16 },
 ];
 export default async function study(el) {
   const s = new Stage(el, { shots: wide, tall }), [w, info] = await Promise.all([loadBaked(s, 'book'), loadJSON('book')]); s.scene.add(w.group);

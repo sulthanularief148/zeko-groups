@@ -9,7 +9,7 @@ const wide = [
   { pos: [12, -19, 15.7], tgt: [0, 0, 7.3], lens: 30, sx: 0.17 },
   { pos: [11, -19, 18.6], tgt: [0, 0, 10.2], lens: 30, sx: 0.17 },
   { pos: [14, -22, 23.5], tgt: [0, 0, 12.4], lens: 31, sx: 0.17 },
-  { pos: [-24, -50, 22], tgt: [0, 0, 8.6], lens: 32 },
+  { pos: [-24, -50, 22], tgt: [0, 0, 7.4], lens: 34, sx: 0.19 },
 ];
 const tall = wide.map((s, i) => ({ pos: [s.pos[0] * 1.25, s.pos[1] * (i % 6 ? 1.4 : 1.3), s.pos[2] + (i % 6 ? 3.5 : 3)], tgt: s.tgt, lens: 30, sy: i % 6 ? 0.17 : 0.12 }));
 export default async function property(el) {
