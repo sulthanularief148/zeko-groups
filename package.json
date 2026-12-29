@@ -1,0 +1,27 @@
+{
+  "name": "zeko-groups",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Concept website for Zeko Groups: study, travel and property in Georgia, with 3D scenes made in Blender",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && serve dist -l 5200",
+    "pack3d": "node tools/pack.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "esbuild": "^0.28.2",
+    "meshoptimizer": "^1.3.0",
+    "serve": "^14.2.8",
+    "sharp": "^0.35.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
