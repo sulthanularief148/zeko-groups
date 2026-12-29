@@ -11,7 +11,10 @@ if which == 'z':
     go('tbilisi', (-14, -19, 31.5), (-6.5, 0, 27.6), 38, 5, (-7, -2, 27.5)); go('bridge', (-5.5, -11, 29.2), (1.2, -1.5, 27.4), 34, 4, (.6, -2.4, 27.5)); go('sameba', (7.5, -10.5, 30.5), (12.4, 1, 28.9), 42, 5)
     c = co[1].location; go('gondola', (c.x - 5.2, c.y - 6.0, c.z + .4), (c.x + 1.2, c.y + 1.5, c.z - .7), 40, 2.0, c); 
     p = lambda x, y: (x, y, z.snowz(x, y))
-    x, y, h = p(-5.4, -1.7); go('gergeti', (x - 5.0, y - 6.8, h + .4), (x + .2, y, h + 1.5), 42, 2.8); x, y, h = p(-2.6, -3.9); go('snowboard', (x - 2.5, y + .5, z.snowz(x - 2.5, y + .5) + .8), (x, y, h + .45), 44, 1.6); x, y, h = p(-12.6, -4.0); go('quad', (x - 1.8, y - 2.6, h + .5), (x + .1, y, h + .45), 48, 1.4); x, y, h = p(-1.2, -2.0); go('chalet', (x - 2.6, y - 4.6, h + 1.5), (x, y, h + .8), 46, 2)
+    x, y, h = p(-5.4, -1.7)
+    if not only or 'gergeti' in only:  # a snowy shoulder under the church, so its base never hangs over the slope
+        kk = K(); [kk.blob('snow', x + a, y + b, h + c - r * .55, r, i, .18, 3, .55) for i, (a, b, c, r) in enumerate([(-.5, -.5, -.15, 1.5), (-1.3, -.3, -.55, 1.3), (.5, -1.0, -.2, 1.2), (-.6, -1.4, -.7, 1.4), (1.2, -.7, .1, 1.1)])]; kk.obj('shoulder')
+    go('gergeti', (x - 5.0, y - 6.8, h + .4), (x + .2, y, h + 1.5), 42, 2.8); x, y, h = p(-2.6, -3.9); go('snowboard', (x - 2.5, y + .5, z.snowz(x - 2.5, y + .5) + .8), (x, y, h + .45), 44, 1.6); x, y, h = p(-12.6, -4.0); go('quad', (x - 1.8, y - 2.6, h + .5), (x + .1, y, h + .45), 48, 1.4); x, y, h = p(-1.2, -2.0); go('chalet', (x - 2.6, y - 4.6, h + 1.5), (x, y, h + .8), 46, 2)
     go('villa', (-5.2, -9.5, 5.2), (-.9, -.4, 4.4), 46, 5); go('flats', (-.5, -13, 5.6), (5.6, 0, 6.6), 40, 6); go('tower', (6.5, -15, 5.0), (12, .4, 9.2), 34, 8); go('street', (-9.5, -9.2, 5.4), (5.5, 0, 6.6), 34, 5, (0, -2, 5)); go('zed', (-20, -34, 6), (0, 0, 15.2), 40); go('zgold', (17, -30, 21), (4, 0, 20), 44, 6)
 if which == 'book':
     import book as b; o, cap, pp = b.build(); b.floor(); b.light(); scene(SPP, RES, exposure=.2)
